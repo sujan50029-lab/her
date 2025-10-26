@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Caveat', cursive;
+            overflow-x: hidden;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: float 15s infinite;
+            opacity: 0.7;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .paper {
+            background: linear-gradient(to bottom, #f4e4c1 0%, #f0d9a8 100%);
+            padding: 60px 50px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                inset 0 0 100px rgba(0, 0, 0, 0.05);
+            position: relative;
+            clip-path: polygon(
+                0% 2%, 2% 0%, 98% 0%, 100% 2%,
+                100% 5%, 99% 8%, 100% 15%,
+                100% 98%, 98% 100%, 2% 100%, 0% 98%,
+                0% 95%, 1% 92%, 0% 85%
+            );
+            background-image: 
+                repeating-linear-gradient(
+                    transparent,
+                    transparent 31px,
+                    rgba(61, 53, 42, 0.1) 31px,
+                    rgba(139, 115, 85, 0.1) 32px
+                );
+        }
+
+        .paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+            pointer-events: none;
+        }
+
+        .ink-stain {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(139, 115, 85, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stain1 { top: 20px; right: 30px; }
+        .stain2 { bottom: 50px; left: 40px; width: 30px; height: 30px; }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3em;
+            color: #6b4423;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.05); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .letter-content {
+            font-size: 1.5em;
+            line-height: 1.8;
+            color: #4a4a4a;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            text-align: right;
+            color: #6b4423;
+            margin-top: 30px;
+        }
+
+        .response-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px dashed rgba(139, 115, 85, 0.3);
+        }
+
+        .response-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: #6b4423;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(139, 115, 85, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3em;
+            color: #4a4a4a;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #6b4423;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            font-size: 24px;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .paper {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .letter-content {
+                font-size: 1.2em;
+            }
+
+            .letter-content p {
+                padding-left: 20px;
+            }
+
+            .signature {
+                font-size: 1.5em;
+            }
+
+            .music-control {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .paper {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .letter-content {
+                font-size: 1.1em;
+                line-height: 1.6;
+            }
+
+            textarea {
+                font-size: 1.1em;
+                min-height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <div class="paper">
+            <div class="ink-stain stain1"></div>
+            <div class="ink-stain stain2"></div>
+            
+            <h1>To The One Who Makes My Heart Smile ❤️</h1>
+            
+            <div class="letter-content">
+                <p>Dear Subhashree,</p>
+                
+                <p>I really don’t know how you’ll react or what you’ll think about me 😔, but it would feel like an incomplete chapter if I didn’t tell you this today. I don’t want to look back someday and regret not expressing what I truly felt.</p>
+                
+                <p>It has been almost one year since I’ve been talking with you. You are really a beautiful soul.
+                    Thik ek saal pehle, mera placement ke baad, yehi October ke shuru me, I had seen you for the first time in C Block at your class — pretty cute innocent face, attentive, calm... that caught my eyes.
+                    ek dost ko bataya, phir ek din wo tumhara number aur Insta ID laa ke diya tumhari class ke kisi se. hum bohot din soche, ki aisa direct msg karu to thoda awkward nahi lag raha? Wo mereko thoda samjhaya, hum kar diye msg. Do din tak kuch reply nahi aya to hum dar ke delete kar diye.</p>
+                
+                <p>Uske baad ek din aya tumhari taraf se kuch reply. Hum dekh ke thoda khush ho gaya. Aise hi baaton mein tum aur bhi achhi lagne lagi. Though we never met... but still, jab udhar se message aata hai to acha lagta hai.Mujhe abhi bhi yaad hai, ek din tum galti se WhatsApp pe call kar diye the... Lekin jab maine pehle notification dekha, itna acha laga tha... I can’t even express that feelings of those two seconds.</p>
+                
+                <p>As an introvert, I don’t usually open up or get emotionally attached to people easily… but with you, it just happened naturally. You’re the one I genuinely like the most.</p>
+                
+                <p>So, I just wanted to ask — can we take our friendship one step ahead? Not rushing into anything — just a simple, healthy relationship,where we can share a few peaceful moments of each other’s at the end of the day.</p>
+                
+                <p style="font-size: 1.2em; text-align: center; font-weight: bold; color: #6b4423;">Please don’t feel any pressure. I just wanted to be honest about how I feel.</p>
+                
+                <div class="signature">Best Wishes ✨</div>
+            </div>
+
+            <div class="response-section">
+                <h2>Your Thoughts Mean Everything... 💭</h2>
+                <textarea placeholder="Share ur opinion...Gali bhi de sakti ho, koi dikkat nahi..."></textarea>
+                <button class="submit-btn" onclick="submitResponse()">Send My Response 💌</button>
+            </div> 
+        </div>
+    </div>
+
+    <button class="music-control" id="musicBtn" onclick="toggleMusic()">🔇</button>
+
+    <audio id="bgMusic" loop>
+        <source src="./tu_maro_dariya.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Create floating hearts
+        const music = document.getElementById('bgMusic');
+        const btn = document.getElementById('musicBtn');
+        let musicPlaying = false;
+        
+        let hasInteracted = false;
+
+        function startMusicOnInteraction() {
+            if (!hasInteracted) {
+                music.play().then(() => {
+                    musicPlaying = true;
+                    btn.textContent = '🎵';
+                });
+                hasInteracted = true;
+                // Remove listeners after first interaction
+                document.removeEventListener('click', startMusicOnInteraction);
+                document.removeEventListener('keydown', startMusicOnInteraction);
+            }
+        }
+
+        // Listen for any user interaction
+        document.addEventListener('click', startMusicOnInteraction);
+        document.addEventListener('keydown', startMusicOnInteraction);
+
+        const heartsContainer = document.getElementById('hearts');
+        const heartSymbols = ['❤️', '💕', '💖', '💗', '💓'];
+        
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heartsContainer.appendChild(heart);
+            }, i * 500);
+        }
+       
+
+        function toggleMusic() {
+            if (!musicPlaying) {
+                music.play();
+                btn.textContent = '🎵';
+                musicPlaying = true;
+            } else {
+                music.pause();
+                btn.textContent = '🔇';
+                musicPlaying = false;
+            }
+        }
+
+        async function  submitResponse() {
+            const textarea = document.querySelector('textarea');
+            const response = textarea.value.trim();
+            
+             if (response) {
+                try {
+                    const res = await fetch('/api/response', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ message: response, timestamp: Date.now() }),
+                    });
+
+                    const data = await res.json();
+                    console.log(data);
+                    if (res.ok) {
+                        alert('Thank you Subhu💕!!\n');
+                        textarea.value = '';
+                    } else {
+                        alert('Error: ' + data.error);
+                    }
+                } catch (error) {
+                    console.error('Error sending response:', error);
+                    alert('Something went wrong 😢');
+                }
+            } else {
+                alert('Please share your thoughts... I\'m waiting to hear from you! 💭');
+            }
+        }
+
+        // Auto-start music after user interaction
+        document.addEventListener('click', async function initOnClick() {
+            if (!synth) {
+                await initMusic();
+            }
+            document.removeEventListener('click', initOnClick);
+        }, { once: true });
+
+
+                // On page load - track entry
+        window.addEventListener('load', async () => {
+            try {
+                const response = await fetch('/api/visit/entry', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const data = await response.json();
+                
+                // Store sessionId in sessionStorage
+                sessionStorage.setItem('visitSessionId', data.sessionId);
+            } catch (error) {
+                console.error('Error tracking entry:', error);
+            }
+        });
+
+        // On page unload - track exit
+        window.addEventListener('beforeunload', async () => {
+            const sessionId = sessionStorage.getItem('visitSessionId');
+            
+            if (sessionId) {
+                // Use sendBeacon for reliable exit tracking
+                const data = JSON.stringify({ sessionId: parseInt(sessionId) });
+                navigator.sendBeacon('/api/visit/exit', 
+                    new Blob([data], { type: 'application/json' })
+                );
+            }
+        });
+
+        // Alternative: Track exit with visibility API (more reliable)
+        document.addEventListener('visibilitychange', async () => {
+            if (document.visibilityState === 'hidden') {
+                const sessionId = sessionStorage.getItem('visitSessionId');
+                
+                if (sessionId) {
+                    const data = JSON.stringify({ sessionId: parseInt(sessionId) });
+                    navigator.sendBeacon('/api/visit/exit', 
+                        new Blob([data], { type: 'application/json' })
+                    );
+                }
+            }
+        });
+    </script>
+</body>
+</html>
